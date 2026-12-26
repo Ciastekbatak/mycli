@@ -3,6 +3,27 @@ Upcoming (TBD)
 
 Features
 --------
+Support `--warn-batch` confirmation on Windows.
+* Make typing and syntax highlighting faster in large multiline queries.
+
+
+Bug Fixes
+--------
+* Save, edit and delete favorites and DSN aliases with quoted names, or names such as `a=b`.
+* Accept only one of `\G`, `\g` and `\x` after a statement, not `\G\x`.
+* Accept quoted delimiters such as `DELIMITER "//"` in batch input and `/source` files.
+
+
+Internal
+--------
+* Define the `\G`, `\g` and `\x` terminators in one place.
+
+
+v2.35.0 (2026/12/26)
+==============
+
+Features
+--------
 * Complete only names of the current query in a `UNION`, and of a sub-select in `WHERE` too.
 * Check long statements such as a multi-row `INSERT` for destructive commands much faster.
 * Run SQL with many `DELIMITER` commands at the prompt or `--execute` without a long delay.
@@ -12,6 +33,7 @@ Features
 * Accept batch statements of up to 100,000 lines, and add `max_statement_lines` in `[batch]`.
 * Check long `UPDATE` and `WITH` statements for destructive commands much faster.
 * Run a multi-row `INSERT` at the prompt, in batch input and in `/source` without a long delay.
+* Ability to apply `\G`, `\g` or `\x` after a statement inside a favorite query.
 
 
 Bug Fixes
@@ -41,7 +63,14 @@ Bug Fixes
 * Show the output of `/system` and other special commands run from a favorite query.
 * Open quoted file names with spaces in `\e`, and quote such names when completing them.
 * Reject a negative or non-finite `/watch` interval before running the query.
-* Speed up typing and syntax highlighting in large multiline queries.
+* Don't delete unparsable lines and some lists from `~/.myclirc` on `/fs`, `/fd` or `/dsn save`.
+* Accept a comment in `USE`, such as `USE db -- comment`.
+* Keep a favorite query whole when it contains `'''`, such as in the SQL string `''''`.
+* Honor `\G` and `\x` before a semicolon after a `.|` transform.
+* Accept a comma in a DSN alias, such as in the password, without quoting the whole DSN.
+* Open quoted file names with spaces in `tee` and `\o`, as in `/source` and `\e`.
+* Keep the redirect format for `$>` and `$|` when `auto_vertical_output` is on.
+* Save a favorite query which starts on the line after its name, as in `/fs name<Return>`.
 
 
 Internal
@@ -83,6 +112,7 @@ Bug Fixes
 * Don't fail `--resume` with a statement mismatch on batch files that use `DELIMITER`.
 * Keep a batch statement whole when it starts on a `USE db;` line and ends on a later line.
 * Preserve quoted filenames and literal backslashes in `/source` completions.
+* More leniently accept `/llm` text with an unmatched quote or apostrophe in the question.
 
 
 Internal
