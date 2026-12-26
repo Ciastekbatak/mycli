@@ -5,6 +5,7 @@ Features
 --------
 Support `--warn-batch` confirmation on Windows.
 * Show completions faster after long unbroken strings of text.
+* Load table and column completions faster on databases with large schemas.
 
 
 Bug Fixes
