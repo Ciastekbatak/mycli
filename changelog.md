@@ -46,6 +46,7 @@ Bug Fixes
 * Accept a comment in `USE`, such as `USE db -- comment`.
 * Keep a favorite query whole when it contains `'''`, such as in the SQL string `''''`.
 * Honor `\G` and `\x` before a semicolon after a `.|` transform.
+* Accept a comma in a DSN alias, such as in the password, without quoting the whole DSN.
 
 
 Internal
