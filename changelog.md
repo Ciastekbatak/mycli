@@ -1,3 +1,11 @@
+Upcoming (TBD)
+==============
+
+Internal
+--------
+* Define the `\G`, `\g` and `\x` terminators in one place.
+
+
 v2.35.0 (2026/12/26)
 ==============
 
