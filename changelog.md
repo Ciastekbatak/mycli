@@ -5,6 +5,7 @@ Features
 --------
 Support `--warn-batch` confirmation on Windows.
 * Show completions faster after long unbroken strings of text.
+* Process comments and multiline strings faster in batch input and `/source`.
 
 
 Bug Fixes
