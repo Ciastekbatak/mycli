@@ -47,6 +47,7 @@ Bug Fixes
 * Keep a favorite query whole when it contains `'''`, such as in the SQL string `''''`.
 * Honor `\G` and `\x` before a semicolon after a `.|` transform.
 * Accept a comma in a DSN alias, such as in the password, without quoting the whole DSN.
+* Open quoted file names with spaces in `tee` and `\o`, as in `/source` and `\e`.
 
 
 Internal
