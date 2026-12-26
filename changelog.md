@@ -1,6 +1,11 @@
 Upcoming (TBD)
 ==============
 
+Features
+--------
+Support `--warn-batch` confirmation on Windows.
+
+
 Bug Fixes
 --------
 * Save, edit and delete favorites and DSN aliases with quoted names, or names such as `a=b`.
