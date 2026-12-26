@@ -4,6 +4,7 @@ Upcoming (TBD)
 Features
 --------
 Support `--warn-batch` confirmation on Windows.
+* Show completions faster after long unbroken strings of text.
 
 
 Bug Fixes
