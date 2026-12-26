@@ -48,6 +48,7 @@ Bug Fixes
 * Honor `\G` and `\x` before a semicolon after a `.|` transform.
 * Accept a comma in a DSN alias, such as in the password, without quoting the whole DSN.
 * Open quoted file names with spaces in `tee` and `\o`, as in `/source` and `\e`.
+* Keep the redirect format for `$>` and `$|` when `auto_vertical_output` is on.
 
 
 Internal
