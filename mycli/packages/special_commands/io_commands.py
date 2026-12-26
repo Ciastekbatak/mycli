@@ -1102,15 +1102,17 @@ def set_pipe_once(arg: str, *, start_new_session: bool | None = None, **_) -> li
         pipe_once_cmd = ['sh', '-c', arg]
     PIPE_ONCE['stdin'] = []
     PIPE_ONCE['process_group'] = start_new_session
+    text_options: dict[str, Any] = {'encoding': 'UTF-8', 'errors': 'replace', 'universal_newlines': True}
+    if PIPE_ONCE['stdout_file']:
+        # The file must get the exact bytes, since commands such as gzip write binary data.
+        text_options = {}
     PIPE_ONCE['process'] = subprocess.Popen(
         pipe_once_cmd,
         stdin=subprocess.PIPE,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
-        encoding="UTF-8",
-        errors='replace',
-        universal_newlines=True,
         start_new_session=start_new_session,
+        **text_options,
     )
     return [SQLResult(status="")]
 
@@ -1162,18 +1164,23 @@ def flush_pipe_once_if_written(
     timed_out = False
     try:
         content = '\n'.join(PIPE_ONCE['stdin']) + '\n' if PIPE_ONCE['stdin'] else ''
-        (stdout_data, stderr_data) = PIPE_ONCE['process'].communicate(input=content, timeout=60)
+        pipe_input = content.replace('\n', os.linesep).encode('utf-8', errors='replace') if PIPE_ONCE['stdout_file'] else content
+        (stdout_data, stderr_data) = PIPE_ONCE['process'].communicate(input=pipe_input, timeout=60)
     except subprocess.TimeoutExpired:
         timed_out = True
         _kill_pipe_process(PIPE_ONCE['process'], process_group=process_group)
         (stdout_data, stderr_data) = PIPE_ONCE['process'].communicate(timeout=2 if process_group else None)
     returncode = PIPE_ONCE['process'].returncode
+    # When piping to a file, Popen runs in binary mode so stdout bytes are written
+    # verbatim. Popen applies that mode to stderr too, but stderr is always shown
+    # on screen via click.secho, so decode it to text like screen-mode pipes do.
+    if isinstance(stderr_data, bytes):
+        stderr_data = stderr_data.decode('utf-8', errors='replace').replace('\r\n', '\n').replace('\r', '\n')
     if PIPE_ONCE['stdout_file']:
         if not timed_out and not returncode and (stdout_data or force):
-            with open(PIPE_ONCE['stdout_file'], PIPE_ONCE['stdout_mode'], encoding='utf-8') as f:
+            with open(PIPE_ONCE['stdout_file'], f"{PIPE_ONCE['stdout_mode']}b") as f:
                 if stdout_data:
-                    # Most commands end their output with a newline already.
-                    f.write(stdout_data if stdout_data.endswith('\n') else f'{stdout_data}\n')
+                    f.write(stdout_data)
             _run_post_redirect_hook(post_redirect_command, PIPE_ONCE['stdout_file'])
     elif stdout_data:
         if before_output is not None:
